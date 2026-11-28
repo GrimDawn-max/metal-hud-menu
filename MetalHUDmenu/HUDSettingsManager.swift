@@ -13,7 +13,12 @@ class HUDSettingsManager: ObservableObject {
     // MARK: - Persisted HUD settings
 
     @Published var hudEnabled: Bool {
-        didSet { UserDefaults.standard.set(hudEnabled, forKey: "hudEnabled") }
+        didSet {
+            UserDefaults.standard.set(hudEnabled, forKey: "hudEnabled")
+            // Switching the HUD off takes effect at once: until it did, only Disable HUD or Apply turned it off,
+            // so a switch left off still showed the HUD in every newly launched game.
+            if oldValue && !hudEnabled { disableHUD() }
+        }
     }
 
     @Published var selectedElements: Set<String> {
