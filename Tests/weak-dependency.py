@@ -11,7 +11,7 @@ import tempfile
 source = Path(__file__).resolve().parent
 cli, helper = map(lambda p: str(Path(p).resolve()), sys.argv[1:])
 env = {k: v for k, v in os.environ.items() if not k.startswith(("DYLD_", "STEAM_DYLD_", "WINE", "CX_"))}
-env["DEVELOPER_DIR"] = "/Applications/Xcode-beta.app/Contents/Developer"
+env["DEVELOPER_DIR"] = "/Volumes/GamesDrive/Xcode/Xcode-27.2.app/Contents/Developer"
 def run(args, **kwargs):
     return subprocess.run(args, env=env, text=True, capture_output=True, check=True, **kwargs)
 

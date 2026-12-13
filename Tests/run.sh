@@ -2,7 +2,7 @@
 # Compiles the Foundation-only sources and the stats math with their checks and runs them.
 set -euo pipefail
 cd "${0:A:h}/.."
-export DEVELOPER_DIR=${DEVELOPER_DIR:-/Applications/Xcode-beta.app/Contents/Developer}
+export DEVELOPER_DIR=${DEVELOPER_DIR:-/Volumes/GamesDrive/Xcode/Xcode-27.2.app/Contents/Developer}
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 xcrun swiftc -module-cache-path "$scratch/modules" -Onone MetalHUDmenu/SteamLaunchOptions.swift MetalHUDmenu/WineRuntimePatch.swift Tests/main.swift -o "$scratch/core"
