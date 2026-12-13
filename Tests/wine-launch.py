@@ -17,7 +17,6 @@ with tempfile.TemporaryDirectory(prefix="mhud wine checks ") as scratch:
     helper = str(root / "libMHUDStats.dylib")
     wrapper = str(root / "mhud-run")
     env = {k: v for k, v in os.environ.items() if not k.startswith(("DYLD_", "STEAM_DYLD_", "MHUD_", "WINE", "CX_"))}
-    env["DEVELOPER_DIR"] = "/Volumes/GamesDrive/Xcode/Xcode-27.2.app/Contents/Developer"
     for arch in ("arm64", "x86_64"):
         probe = root / ("probe-" + arch)
         subprocess.run(["xcrun", "clang", "-arch", arch, str(source / "wine-launch-probe.c"), "-o", str(probe)], env=env, check=True)
